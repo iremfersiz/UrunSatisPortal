@@ -1,0 +1,419 @@
+/* Ürün Satış Portalı — modern renk paleti */
+:root {
+  --portal-gradient-start: #6366f1;
+  --portal-gradient-mid: #8b5cf6;
+  --portal-gradient-end: #ec4899;
+  --portal-accent: #06b6d4;
+  --portal-accent-warm: #f97316;
+  --portal-bg: #f4f7fc;
+  --portal-surface: #ffffff;
+  --portal-text: #1e1b4b;
+  --portal-muted: #64748b;
+  --portal-shadow: 0 10px 40px -10px rgba(99, 102, 241, 0.35);
+  --portal-shadow-hover: 0 20px 50px -12px rgba(139, 92, 246, 0.45);
+  --portal-radius: 1rem;
+  --portal-radius-lg: 1.25rem;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body.portal-body {
+  margin-bottom: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--portal-text);
+  background:
+    radial-gradient(ellipse 120% 80% at 100% -20%, rgba(236, 72, 153, 0.12), transparent 50%),
+    radial-gradient(ellipse 80% 60% at 0% 100%, rgba(99, 102, 241, 0.12), transparent 45%),
+    linear-gradient(180deg, #eef2ff 0%, var(--portal-bg) 35%, #f8fafc 100%);
+  min-height: 100vh;
+}
+
+/* Üst menü */
+.navbar-portal {
+  background: linear-gradient(115deg, var(--portal-gradient-start) 0%, var(--portal-gradient-mid) 48%, var(--portal-gradient-end) 100%) !important;
+  box-shadow: var(--portal-shadow);
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.navbar-portal .navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.15rem;
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-portal .nav-link {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  margin: 0 0.15rem;
+  padding: 0.45rem 0.85rem !important;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.navbar-portal .nav-link:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.navbar-portal .navbar-text {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Ana içerik alanı */
+.portal-main {
+  position: relative;
+}
+
+/* Hero (mağaza üstü) */
+.portal-hero {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(236, 72, 153, 0.08) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: var(--portal-radius-lg);
+  padding: 1.75rem 1.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 4px 24px rgba(99, 102, 241, 0.08);
+}
+
+.portal-hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(115deg, var(--portal-gradient-start), var(--portal-gradient-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.portal-hero p {
+  color: var(--portal-muted);
+  margin-bottom: 0;
+  max-width: 42rem;
+}
+
+/* Filtre kutusu */
+.portal-filter-card {
+  background: var(--portal-surface);
+  border-radius: var(--portal-radius);
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+.portal-filter-card .form-select {
+  border-radius: 0.65rem;
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
+.portal-filter-card .form-select:focus {
+  border-color: var(--portal-gradient-mid);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+/* Ürün kartları (JS ile eklenen .portal-product-card) */
+.portal-product-card {
+  border: none !important;
+  border-radius: var(--portal-radius-lg) !important;
+  overflow: hidden;
+  background: var(--portal-surface) !important;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border-top: 4px solid transparent !important;
+  border-image: linear-gradient(90deg, var(--portal-gradient-start), var(--portal-accent)) 1;
+}
+
+.portal-product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--portal-shadow-hover) !important;
+}
+
+.portal-product-card .card-body {
+  padding: 1.35rem;
+}
+
+.portal-product-card .card-title {
+  font-weight: 700;
+  color: var(--portal-text);
+  letter-spacing: -0.02em;
+}
+
+.portal-product-card .fw-bold {
+  color: var(--portal-gradient-mid);
+  font-size: 1.15rem;
+}
+
+.portal-product-card .btn-add {
+  border-radius: 0.65rem;
+  font-weight: 600;
+  border-width: 2px !important;
+  border-color: var(--portal-gradient-start) !important;
+  color: var(--portal-gradient-start) !important;
+  transition: all 0.2s;
+}
+
+.portal-product-card .btn-add:hover {
+  background: linear-gradient(115deg, var(--portal-gradient-start), var(--portal-gradient-mid)) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+/* Alert */
+.alert:not(.d-none) {
+  border-radius: var(--portal-radius);
+  border: none;
+}
+
+.alert-success {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(52, 211, 153, 0.12));
+  color: #047857;
+}
+
+.alert-danger,
+.alert-warning {
+  border-radius: var(--portal-radius);
+}
+
+/* Footer */
+.portal-footer {
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-top: 1px solid rgba(148, 163, 184, 0.35) !important;
+  color: var(--portal-muted);
+}
+
+/* Form odakları */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--portal-gradient-mid);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.35);
+}
+
+/* Birincil butonlar */
+.btn-primary {
+  background: linear-gradient(115deg, var(--portal-gradient-start), var(--portal-gradient-mid));
+  border: none;
+  font-weight: 600;
+  border-radius: 0.65rem;
+  padding: 0.5rem 1.25rem;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.45);
+  background: linear-gradient(115deg, #4f46e5, #7c3aed);
+}
+
+/* ============ Admin panel ============ */
+body.admin-body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 40%, #312e81 100%);
+  min-height: 100vh;
+}
+
+.admin-shell {
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  background: linear-gradient(180deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
+  box-shadow: 8px 0 40px rgba(0, 0, 0, 0.35);
+  padding: 1.5rem 0.75rem !important;
+}
+
+.admin-sidebar-title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  padding: 0 1rem 1rem;
+  font-size: 1.1rem;
+  background: linear-gradient(90deg, #c4b5fd, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.admin-sidebar .nav-link {
+  color: rgba(226, 232, 240, 0.85) !important;
+  border-radius: 0.65rem;
+  margin: 0.2rem 0;
+  padding: 0.55rem 1rem !important;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.admin-sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff !important;
+  transform: translateX(4px);
+}
+
+.admin-sidebar hr {
+  border-color: rgba(167, 139, 250, 0.35);
+  margin: 1rem 0.5rem;
+}
+
+.admin-main {
+  background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 50%, #f5f3ff 100%);
+  min-height: 100vh;
+  border-radius: 1.5rem 0 0 0;
+  margin-top: 0 !important;
+  box-shadow: -12px 0 48px rgba(15, 23, 42, 0.12);
+}
+
+.admin-main-inner {
+  padding: 1.5rem 1.75rem 2.5rem;
+}
+
+.admin-main h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #1e1b4b;
+}
+
+/* Admin dashboard kutuları */
+.portal-dash-tile {
+  position: relative;
+  border: none;
+  border-radius: var(--portal-radius-lg);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.1);
+}
+
+.portal-dash-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 45px rgba(99, 102, 241, 0.2);
+}
+
+.portal-dash-tile .card-body {
+  padding: 1.35rem 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.portal-dash-tile .stretched-link {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #fff !important;
+}
+
+.portal-dash-tile.tile-violet {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+.portal-dash-tile.tile-cyan {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+}
+
+.portal-dash-tile.tile-rose {
+  background: linear-gradient(135deg, #db2777 0%, #ec4899 100%);
+}
+
+.portal-dash-tile.tile-amber {
+  background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+}
+
+.portal-dash-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.2), transparent 55%);
+  pointer-events: none;
+}
+
+.portal-dash-tile .card-body {
+  position: relative;
+}
+
+/* Tablolar */
+.table-portal {
+  border-radius: var(--portal-radius);
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+}
+
+.table-portal thead {
+  background: linear-gradient(115deg, #6366f1, #8b5cf6);
+  color: #fff;
+}
+
+.table-portal thead th {
+  border: none;
+  font-weight: 600;
+  padding: 0.85rem 1rem;
+}
+
+.table-portal tbody td {
+  vertical-align: middle;
+  padding: 0.75rem 1rem;
+}
+
+/* Giriş / kayıt kartları */
+.portal-auth-card {
+  background: var(--portal-surface);
+  border-radius: var(--portal-radius-lg);
+  padding: 2rem;
+  box-shadow: var(--portal-shadow);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  max-width: 480px;
+}
+
+.portal-auth-card h1 {
+  font-weight: 800;
+  background: linear-gradient(115deg, var(--portal-gradient-start), var(--portal-gradient-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Modal (admin formları) */
+.modal-content {
+  border: none;
+  border-radius: var(--portal-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--portal-shadow-hover);
+}
+
+.modal-header {
+  background: linear-gradient(115deg, var(--portal-gradient-start), var(--portal-gradient-mid));
+  color: #fff;
+  border: none;
+}
+
+.modal-header .btn-close {
+  filter: brightness(0) invert(1);
+}
+
+/* Siparişlerim accordion */
+#orders-wrap .accordion-item {
+  border: none;
+  border-radius: var(--portal-radius);
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+#orders-wrap .accordion-button {
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(236, 72, 153, 0.06));
+}
+
+#orders-wrap .accordion-button:not(.collapsed) {
+  background: linear-gradient(115deg, rgba(99, 102, 241, 0.18), rgba(139, 92, 246, 0.15));
+  color: var(--portal-text);
+}

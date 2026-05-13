@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Mağaza";
+}
+<div class="portal-hero">
+    <h1 class="mb-2">Hoş geldiniz</h1>
+    <p>Kategorilere göre filtreleyin, ürünleri sepete ekleyin. Veriler canlı Web API üzerinden yüklenir.</p>
+</div>
+<div class="row g-3 mb-4 align-items-end">
+    <div class="col-md-5 col-lg-4">
+        <div class="portal-filter-card">
+            <label class="form-label fw-semibold text-secondary small mb-2">Kategori</label>
+            <select id="filter-category" class="form-select">
+                <option value="">Tüm ürünler</option>
+            </select>
+        </div>
+    </div>
+</div>
+<div id="alert-shop" class="alert d-none" role="alert"></div>
+<div id="product-list" class="row g-4"></div>
+
+@section Scripts {
+    <script src="~/js/store-index.js" asp-append-version="true"></script>
+}

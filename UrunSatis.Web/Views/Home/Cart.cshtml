@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Sepet";
+}
+<h1 class="h3 fw-bold mb-4" style="letter-spacing:-0.02em;background:linear-gradient(115deg,#6366f1,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Sepetim</h1>
+<div id="alert-cart" class="alert d-none"></div>
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead style="background:linear-gradient(115deg,#6366f1,#8b5cf6);color:#fff;">
+                <tr><th>Ürün</th><th>Birim fiyat</th><th>Adet</th><th>Ara toplam</th><th></th></tr>
+            </thead>
+            <tbody id="cart-body"></tbody>
+        </table>
+    </div>
+</div>
+<p class="fw-bold fs-5 mt-4">Genel toplam: <span id="cart-total" class="text-primary">0</span> ₺</p>
+<button type="button" class="btn btn-primary btn-lg px-4" id="btn-checkout">Siparişi tamamla</button>
+
+@section Scripts {
+    <script src="~/js/store-cart.js" asp-append-version="true"></script>
+}

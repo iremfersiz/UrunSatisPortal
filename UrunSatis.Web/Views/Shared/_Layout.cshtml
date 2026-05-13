@@ -1,0 +1,54 @@
+﻿@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta id="api-config" data-base="@Configuration["ApiSettings:BaseUrl"]" />
+    <title>@ViewData["Title"] - Ürün Satış Portalı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100 portal-body">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-portal">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">Ürün Satış Portalı</a>
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menü">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto pt-2 pt-lg-0">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Mağaza</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Cart">Sepet</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="MyOrders">Siparişlerim</a></li>
+                        <li class="nav-item d-none" id="nav-admin-li"><a class="nav-link" href="/Admin/Home">Yönetici</a></li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto" id="nav-auth-guest">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Giriş</a></li>
+                        <li class="nav-item"><a class="nav-link rounded-pill px-3 ms-lg-2" style="background:rgba(255,255,255,.2);" asp-controller="Account" asp-action="Register">Kayıt ol</a></li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto d-none" id="nav-auth-user">
+                        <li class="nav-item d-flex align-items-center"><span class="navbar-text small me-2" id="nav-user-email"></span></li>
+                        <li class="nav-item"><a class="nav-link" href="#" id="btn-logout">Çıkış</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="container py-4 flex-grow-1 portal-main">
+        @RenderBody()
+    </main>
+    <footer class="portal-footer py-4 mt-auto">
+        <div class="container small text-center">Internet Programcılığı II — Ürün Satış Portalı · MVC + Web API</div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="~/js/api.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

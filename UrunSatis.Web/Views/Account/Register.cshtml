@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Kayıt";
+}
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="portal-auth-card mx-auto">
+            <h1 class="h3 mb-4">Hesap oluştur</h1>
+            <div id="alert-reg" class="alert d-none"></div>
+            <form id="form-register">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Ad Soyad</label>
+                    <input type="text" class="form-control form-control-lg" id="reg-name" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">E-posta</label>
+                    <input type="email" class="form-control form-control-lg" id="reg-email" required autocomplete="email" />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Şifre</label>
+                    <input type="password" class="form-control form-control-lg" id="reg-password" required autocomplete="new-password" />
+                    <div class="form-text">En az 6 karakter, bir rakam içermeli.</div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 btn-lg">Kayıt ol</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#form-register').on('submit', function (e) {
+                e.preventDefault();
+                var payload = {
+                    email: $('#reg-email').val(),
+                    password: $('#reg-password').val(),
+                    fullName: $('#reg-name').val() || null
+                };
+                $('#alert-reg').addClass('d-none');
+                PortalApi.postJson('/api/auth/register', payload).done(function () {
+                    $('#alert-reg').removeClass('d-none alert-danger').addClass('alert-success')
+                        .text('Kayıt tamam. Giriş sayfasına yönlendiriliyorsunuz.');
+                    setTimeout(function () { window.location.href = '/Account/Login'; }, 1200);
+                }).fail(function (xhr) {
+                    var msg = 'Kayıt başarısız.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $('#alert-reg').removeClass('d-none alert-success').addClass('alert-danger').text(msg);
+                });
+            });
+        });
+    </script>
+}

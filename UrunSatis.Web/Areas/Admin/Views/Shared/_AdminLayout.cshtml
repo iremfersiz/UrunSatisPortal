@@ -1,0 +1,43 @@
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta id="api-config" data-base="@Configuration["ApiSettings:BaseUrl"]" />
+    <title>@ViewData["Title"] - Yönetici</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <div class="container-fluid admin-shell g-0">
+        <div class="row g-0">
+            <aside class="col-md-3 col-lg-2 admin-sidebar text-white py-4">
+                <div class="admin-sidebar-title">Yönetim</div>
+                <nav class="nav flex-column px-2">
+                    <a class="nav-link" asp-area="Admin" asp-controller="Home" asp-action="Index">Özet</a>
+                    <a class="nav-link" asp-area="Admin" asp-controller="Categories" asp-action="Index">Kategoriler</a>
+                    <a class="nav-link" asp-area="Admin" asp-controller="Products" asp-action="Index">Ürünler</a>
+                    <a class="nav-link" asp-area="Admin" asp-controller="Orders" asp-action="Index">Siparişler</a>
+                    <a class="nav-link" asp-area="Admin" asp-controller="Users" asp-action="Index">Kullanıcılar</a>
+                    <hr />
+                    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Mağazaya dön</a>
+                </nav>
+            </aside>
+            <main class="col-md-9 col-lg-10 admin-main">
+                <div class="admin-main-inner">
+                    @RenderBody()
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="~/js/api.js" asp-append-version="true"></script>
+    <script src="~/js/admin-guard.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

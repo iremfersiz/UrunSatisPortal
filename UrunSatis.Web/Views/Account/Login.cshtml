@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Giriş";
+    var returnUrl = ViewBag.ReturnUrl as string;
+}
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="portal-auth-card mx-auto">
+            <h1 class="h3 mb-4">Giriş yap</h1>
+            <div id="login-meta" class="d-none" data-return-url="@returnUrl"></div>
+            <div id="alert-login" class="alert d-none"></div>
+            <form id="form-login">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">E-posta</label>
+                    <input type="email" class="form-control form-control-lg" id="login-email" required autocomplete="username" />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Şifre</label>
+                    <input type="password" class="form-control form-control-lg" id="login-password" required autocomplete="current-password" />
+                </div>
+                <button type="submit" class="btn btn-primary w-100 btn-lg">Giriş</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            $('#form-login').on('submit', function (e) {
+                e.preventDefault();
+                var payload = {
+                    email: $('#login-email').val(),
+                    password: $('#login-password').val()
+                };
+                $('#alert-login').addClass('d-none');
+                $.ajax({
+                    url: PortalApi.base() + '/api/auth/login',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(payload)
+                }).done(function (data) {
+                    PortalApi.saveAuth(data);
+                    var ru = $('#login-meta').data('return-url');
+                    window.location.href = ru || '/';
+                }).fail(function (xhr) {
+                    var msg = 'Giriş başarısız.';
+                    if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+                    $('#alert-login').removeClass('d-none alert-success').addClass('alert-danger').text(msg);
+                });
+            });
+        });
+    </script>
+}

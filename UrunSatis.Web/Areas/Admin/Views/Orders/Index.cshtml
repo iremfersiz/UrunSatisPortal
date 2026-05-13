@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Siparişler";
+}
+<h1 class="h4 mb-3">Tüm siparişler</h1>
+<div id="ord-alert" class="alert d-none"></div>
+<div class="table-responsive">
+    <table class="table table-bordered table-sm table-portal bg-white align-middle">
+        <thead class="table-light"><tr><th>#</th><th>Tarih</th><th>Müşteri</th><th>Tutar</th><th>Durum</th></tr></thead>
+        <tbody id="ord-rows"></tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin-orders.js" asp-append-version="true"></script>
+}

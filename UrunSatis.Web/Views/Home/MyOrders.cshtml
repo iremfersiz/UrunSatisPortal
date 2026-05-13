@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Siparişlerim";
+}
+<h1 class="h3 fw-bold mb-3" style="letter-spacing:-0.02em;background:linear-gradient(115deg,#0891b2,#6366f1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">Siparişlerim</h1>
+<p class="text-secondary small mb-4">Liste JWT ile API’den yüklenir.</p>
+<div id="alert-orders" class="alert d-none"></div>
+<div id="orders-wrap"></div>
+
+@section Scripts {
+    <script src="~/js/store-orders.js" asp-append-version="true"></script>
+}

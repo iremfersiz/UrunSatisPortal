@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="UrunSatis.API/UrunSatis.API.csproj" />
+  <Project Path="UrunSatis.Web/UrunSatis.Web.csproj" />
+</Solution>

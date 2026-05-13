@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Ürünler";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Ürünler</h1>
+    <button type="button" class="btn btn-primary btn-sm" id="btn-pr-new">Yeni</button>
+</div>
+<div id="pr-alert" class="alert d-none"></div>
+<table class="table table-striped table-bordered table-sm table-portal bg-white align-middle">
+    <thead class="table-light"><tr><th>Id</th><th>Ad</th><th>Fiyat</th><th>Stok</th><th>Kategori</th><th>Aktif</th><th></th></tr></thead>
+    <tbody id="pr-rows"></tbody>
+</table>
+
+<div class="modal fade" id="modal-pr" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title">Ürün</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+            <div class="modal-body">
+                <input type="hidden" id="pr-id" />
+                <div class="mb-2"><label class="form-label">Ad</label><input class="form-control" id="pr-name" /></div>
+                <div class="mb-2"><label class="form-label">Açıklama</label><textarea class="form-control" id="pr-desc" rows="2"></textarea></div>
+                <div class="mb-2"><label class="form-label">Fiyat</label><input type="number" step="0.01" class="form-control" id="pr-price" /></div>
+                <div class="mb-2"><label class="form-label">Stok</label><input type="number" class="form-control" id="pr-stock" /></div>
+                <div class="mb-2"><label class="form-label">Kategori</label><select class="form-select" id="pr-category"></select></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="pr-active" checked /><label class="form-check-label" for="pr-active">Aktif</label></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                <button type="button" class="btn btn-primary" id="btn-pr-save">Kaydet</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin-products.js" asp-append-version="true"></script>
+}

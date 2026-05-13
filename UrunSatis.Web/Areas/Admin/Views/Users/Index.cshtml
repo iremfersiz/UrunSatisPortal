@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Kullanıcılar";
+}
+<h1 class="h4 mb-3">Kullanıcılar ve roller</h1>
+<p class="small text-muted">Admin rolü atama / kaldırma API üzerinden yapılır.</p>
+<div id="usr-alert" class="alert d-none"></div>
+<table class="table table-bordered table-sm table-portal bg-white align-middle">
+    <thead class="table-light"><tr><th>E-posta</th><th>Ad</th><th>Roller</th><th></th></tr></thead>
+    <tbody id="usr-rows"></tbody>
+</table>
+
+@section Scripts {
+    <script src="~/js/admin-users.js" asp-append-version="true"></script>
+}

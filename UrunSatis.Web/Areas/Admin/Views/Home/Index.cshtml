@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Özet";
+}
+<h1 class="h3 mb-3">Kontrol paneli</h1>
+<p class="text-secondary mb-4">Sol menü veya aşağıdaki kartlardan modüllere geçin. Veriler jQuery AJAX ile API’den gelir.</p>
+<div class="row g-4">
+    <div class="col-md-6 col-lg-4">
+        <div class="card portal-dash-tile tile-violet position-relative">
+            <div class="card-body">
+                <a asp-area="Admin" asp-controller="Categories" asp-action="Index" class="stretched-link">Kategoriler</a>
+                <p class="small text-white-50 mb-0 mt-2 opacity-75">Ekleme, düzenleme, silme</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card portal-dash-tile tile-cyan position-relative">
+            <div class="card-body">
+                <a asp-area="Admin" asp-controller="Products" asp-action="Index" class="stretched-link">Ürünler</a>
+                <p class="small text-white-50 mb-0 mt-2 opacity-75">Stok ve fiyat yönetimi</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card portal-dash-tile tile-rose position-relative">
+            <div class="card-body">
+                <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="stretched-link">Siparişler</a>
+                <p class="small text-white-50 mb-0 mt-2 opacity-75">Durum güncelleme</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card portal-dash-tile tile-amber position-relative">
+            <div class="card-body">
+                <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="stretched-link">Kullanıcılar</a>
+                <p class="small text-white-50 mb-0 mt-2 opacity-75">Rol atama</p>
+            </div>
+        </div>
+    </div>
+</div>
